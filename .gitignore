@@ -1,0 +1,5 @@
+*.o
+gestion_parc
+*.exe
+.vscode/
+.idea/
