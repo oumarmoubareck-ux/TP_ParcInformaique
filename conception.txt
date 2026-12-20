@@ -1,0 +1,57 @@
+TP4 - Parc informatique : diagramme de classes simplifie (Partie 1.3)
+=====================================================================
+
+   Heritage (fleche creuse)                    Composition (losange plein)
+
+                    +--------------------------------+
+                    |   <<abstract>>  Equipement     |
+                    |--------------------------------|
+                    | - id : int  (genere, immuable) |
+                    | - numeroSerie, marque, modele  |
+                    | - anneeAcquisition : int       |
+                    | - prixAchat : double           |
+                    | - etat : EtatEquipement        |
+                    | - prochainId, nbEquipementsActifs (static)
+                    |--------------------------------|
+                    | + getters (const), setters controles
+                    | + changerEtat(etat)            |
+                    | + afficherInfos() const  virtual
+                    | + calculerCoutMaintenance() const = 0
+                    | + getCategorie() const = 0     |
+                    | + virtual ~Equipement()        |
+                    +---------------^----------------+
+                                    |
+              +---------------------+----------------------+
+              |                     |                      |
+   +----------+---------+  +--------+---------+  +---------+-----------+
+   |    PosteTravail    |  |     Serveur      |  |  EquipementReseau   |
+   |--------------------|  |------------------|  |---------------------|
+   | - os : string      |  | - nbCoeurs : int |  | - nbPorts : int     |
+   | - ramGo : int      |  | - stockageTo     |  | - debitGbps : double|
+   | - utilisateur      |  | - estVirtualise  |  | - adresseIP : string|
+   |--------------------|  |------------------|  |---------------------|
+   | + affecterUtilisateur| | calculerCout...  |  | calculerCout...     |
+   | + calculerCout...  |  | afficherInfos    |  | afficherInfos       |
+   | + afficherInfos    |  | getCategorie     |  | getCategorie        |
+   +--------------------+  +------------------+  +---------------------+
+
+   +--------------------------------------------------+
+   |               ParcInformatique                   |
+   |--------------------------------------------------|
+   | - equipements : vector<unique_ptr<Equipement>>   |
+   |--------------------------------------------------|
+   | + ajouterEquipement(unique_ptr<Equipement>) : bool
+   | + rechercherParId(id) / rechercherParNumeroSerie(sn)
+   | + supprimerEquipement(id) : bool                 |
+   | + afficherInventaire() / afficherParEtat(etat)   |
+   | + calculerCoutTotalAcquisition() / ...Maintenance()
+   +-----------------<>-------------------------------+
+                     |  1  possede   0..*
+                     +-----------------------------> Equipement
+
+Notes :
+ - Le parc POSSEDE ses equipements (composition) : detruire le parc detruit
+   tous les equipements (unique_ptr + destructeur virtuel).
+ - ParcInformatique ne depend que de l'interface abstraite Equipement :
+   ajouter une classe derivee (ex. ImprimanteReseau) ne modifie pas le parc.
+ - EtatEquipement (enum class) : EN_SERVICE, EN_MAINTENANCE, HORS_SERVICE.

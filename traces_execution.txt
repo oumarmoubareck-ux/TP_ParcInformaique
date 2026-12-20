@@ -1,0 +1,125 @@
+TP4 - Gestion d'un parc informatique (C++17)
+
+############ PARTIE 6 - Scenario complet ############
+
+-- 1. Enregistrement de 6 equipements --
+6 equipements enregistres.
+
+-- 2. Rejet d'un numero de serie en double --
+Ajout d'un serveur avec SN existant : REJETE (correct)
+Taille du parc : 6
+
+-- 3. Affectation d'un utilisateur a un poste de travail --
+Poste #1 affecte a M. Ben Abdellah
+Recherche d'un id inexistant (9999) : nullptr (introuvable)
+
+-- 4. Changements d'etat --
+HPE-SRV-104 -> En maintenance
+Maintenance de CSCO-SW-09 avant reforme : 1780.00 DH
+CSCO-SW-09 -> Hors service | maintenance apres reforme : 0.00 DH
+[OK] Tentative de remise en service de CSCO-SW-09 -> Equipement #5 hors service : reforme definitive, changement d'etat interdit
+
+-- 5. Inventaire complet --
+=== INVENTAIRE COMPLET DU PARC INFORMATIQUE ===
+[ID #1] Poste de travail | SN: DELL-2024-001 | Dell Latitude 5540 (2024)
+Etat: En service | Prix achat: 14000.00 DH | Maintenance/an: 725.00 DH
+Details: OS=Ubuntu 24.04 LTS | RAM=64 Go | Utilisateur=M. Ben Abdellah
+--------------------------------------------------------------------------------
+[ID #2] Poste de travail | SN: HP-2023-014 | HP EliteBook 840 (2023)
+Etat: En service | Prix achat: 11500.00 DH | Maintenance/an: 575.00 DH
+Details: OS=Windows 11 Pro | RAM=16 Go | Utilisateur=Non affecte
+--------------------------------------------------------------------------------
+[ID #3] Serveur | SN: HPE-SRV-104 | HPE ProLiant DL380 (2023)
+Etat: En maintenance | Prix achat: 65000.00 DH | Maintenance/an: 6740.00 DH
+Details: CPU=32 coeurs | Stockage=8.0 To | Virtualise=Oui
+--------------------------------------------------------------------------------
+[ID #4] Serveur | SN: DELL-SRV-210 | Dell PowerEdge R250 (2022)
+Etat: En service | Prix achat: 48000.00 DH | Maintenance/an: 4800.00 DH
+Details: CPU=8 coeurs | Stockage=4.0 To | Virtualise=Non
+--------------------------------------------------------------------------------
+[ID #5] Equipement reseau | SN: CSCO-SW-09 | Cisco Catalyst 9200 (2022)
+Etat: Hors service | Prix achat: 22000.00 DH | Maintenance/an: 0.00 DH
+Details: Ports=48 | Debit=10.0 Gbps | IP Admin=192.168.10.1
+--------------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN: UBNT-AP-33 | Ubiquiti U6 Pro (2024)
+Etat: En service | Prix achat: 3500.00 DH | Maintenance/an: 245.00 DH
+Details: Ports=2 | Debit=1.0 Gbps | IP Admin=192.168.10.20
+--------------------------------------------------------------------------------
+================================================================================
+
+-- 6. Inventaire filtre : EN_SERVICE --
+=== INVENTAIRE FILTRE : En service ===
+[ID #1] Poste de travail | SN: DELL-2024-001 | Dell Latitude 5540 (2024)
+Etat: En service | Prix achat: 14000.00 DH | Maintenance/an: 725.00 DH
+Details: OS=Ubuntu 24.04 LTS | RAM=64 Go | Utilisateur=M. Ben Abdellah
+--------------------------------------------------------------------------------
+[ID #2] Poste de travail | SN: HP-2023-014 | HP EliteBook 840 (2023)
+Etat: En service | Prix achat: 11500.00 DH | Maintenance/an: 575.00 DH
+Details: OS=Windows 11 Pro | RAM=16 Go | Utilisateur=Non affecte
+--------------------------------------------------------------------------------
+[ID #4] Serveur | SN: DELL-SRV-210 | Dell PowerEdge R250 (2022)
+Etat: En service | Prix achat: 48000.00 DH | Maintenance/an: 4800.00 DH
+Details: CPU=8 coeurs | Stockage=4.0 To | Virtualise=Non
+--------------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN: UBNT-AP-33 | Ubiquiti U6 Pro (2024)
+Etat: En service | Prix achat: 3500.00 DH | Maintenance/an: 245.00 DH
+Details: Ports=2 | Debit=1.0 Gbps | IP Admin=192.168.10.20
+--------------------------------------------------------------------------------
+================================================================================
+
+-- 7. Recapitulatif financier --
+Nombre total d'equipements dans le parc      : 6
+Nombre d'equipements actifs en memoire       : 6
+Cout total d'acquisition du parc             : 164000.00 DH
+Cout annuel global de maintenance            : 13085.00 DH
+
+-- 8. Suppression d'un equipement par identifiant --
+Suppression de l'equipement #6 : OK
+Nouvelle suppression du meme id : false (introuvable)
+Nombre total d'equipements dans le parc      : 5
+Nombre d'equipements actifs en memoire       : 5
+Cout total d'acquisition du parc             : 160500.00 DH
+Cout annuel global de maintenance            : 12840.00 DH
+
+############ TESTS COMPLEMENTAIRES - Partie 2 : etats et regles metier ############
+[ID #8] Serveur | SN: TEST-001 | Dell PowerEdge R640 (2022)
+Etat: En service | Prix achat: 40000.00 DH | Maintenance/an: 4000.00 DH
+Details: CPU=16 coeurs | Stockage=4.0 To | Virtualise=Non
+[ID #9] Serveur | SN: TEST-002 | HPE ProLiant DL360 (2023)
+Etat: En service | Prix achat: 52000.00 DH | Maintenance/an: 5320.00 DH
+Details: CPU=24 coeurs | Stockage=6.0 To | Virtualise=Oui
+s1 -> En maintenance
+s1 -> Hors service
+[OK] Remise en service d'un equipement hors service -> Equipement #8 hors service : reforme definitive, changement d'etat interdit
+[OK] Passage en maintenance d'un equipement hors service -> Equipement #8 hors service : reforme definitive, changement d'etat interdit
+[OK] Prix negatif -> Le prix d'achat doit etre strictement positif
+[OK] Numero de serie vide -> Le numero de serie ne doit pas etre vide
+[OK] Annee < 1990 -> L'annee d'acquisition doit etre >= 1990
+
+############ TESTS COMPLEMENTAIRES - Partie 3 : compteur d'instances et cycle de vie ############
+Avant le bloc      : 0
+Ids : original=#10, copie=#13 (differents)
+Dans le bloc       : 5
+  [trace] destruction de l'equipement #14
+Apres delete brut  : 4
+--- sortie du bloc (destruction automatique) ---
+  [trace] destruction de l'equipement #13
+  [trace] destruction de l'equipement #12
+  [trace] destruction de l'equipement #11
+  [trace] destruction de l'equipement #10
+Apres le bloc      : 0
+
+############ TESTS COMPLEMENTAIRES - Partie 4 : couts de maintenance ############
+Poste de travail   M-P16    maintenance/an = 500.00 DH
+Poste de travail   M-P64    maintenance/an = 525.00 DH
+Serveur            M-S8     maintenance/an = 5000.00 DH
+Serveur            M-S32    maintenance/an = 5240.00 DH
+Equipement reseau  M-R1     maintenance/an = 1400.00 DH
+Equipement reseau  M-R10    maintenance/an = 1640.00 DH
+Serveur 32 coeurs mis HORS_SERVICE -> maintenance/an = 0.00 DH
+[OK] RAM = 0 -> La RAM doit etre strictement positif
+[OK] Coeurs = 0 -> Le nombre de coeurs doit etre strictement positif
+[OK] Debit <= 0 -> Le debit doit etre strictement positif
+[OK] IP invalide -> Adresse IP invalide : "300.1.1.1"
+
+Fin du programme. Equipements actifs restants : 0
